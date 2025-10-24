@@ -1,0 +1,73 @@
+
+{% extends 'layout.html' %}
+
+{% block title %}Listado de Avisos de Adopción{% endblock %}
+
+{% block content %}
+    <h2>Listado de Avisos de Adopción</h2>
+
+    {# Añadimos la clase 'clickable-rows' para el estilo CSS y JS #}
+    <table class="clickable-rows">
+        <thead>
+            <tr>
+                <th>Fecha Publicación</th>
+                <th>Fecha Entrega</th>
+                <th>Comuna</th>
+                <th>Sector</th>
+                <th>Cantidad - Tipo - Edad</th>
+                <th>Nombre Contacto</th>
+                <th>Total Fotos</th>
+            </tr>
+        </thead>
+        <tbody>
+            {# Iteramos sobre la lista 'items' dentro del diccionario 'avisos_pagina' #}
+            {% if avisos_pagina['items'] %} {# Acceso correcto a la lista #}
+                {% for aviso in avisos_pagina['items'] %} {# Acceso correcto a la lista #}
+                    <tr data-url="{{ url_for('info', id=aviso.id) }}">
+                        <td>{{ aviso.fecha_ingreso.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ aviso.fecha_entrega.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ aviso.comuna.nombre }}</td>
+                        <td>{{ aviso.sector or '-' }}</td>
+                        <td>{{ aviso.cantidad }} {{ aviso.tipo.title() }} - {{ aviso.edad }} {{ 'años' if aviso.unidad_medida == 'a' else 'meses' }}</td>
+                        <td>{{ aviso.nombre }}</td>
+                        {# Contamos las fotos asociadas #}
+                        <td>{{ aviso.fotos|length }}</td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    {# Ajustamos colspan al número correcto de columnas #}
+                    <td colspan="7">No hay avisos para mostrar en esta página.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+    {# Paginación #}
+    <div class="pagination">
+        {# Enlace a la página anterior si existe #}
+        {% if avisos_pagina.has_prev %}
+            <a href="{{ url_for('listado', page=avisos_pagina.prev_num) }}">&laquo; Anterior</a>
+        {% else %}
+            {# Estilo simple para indicar que está deshabilitado #}
+            <span style="color: #999; padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; margin: 0 5px;">&laquo; Anterior</span>
+        {% endif %}
+
+        {# Muestra el número de página actual y el total #}
+        <span>Página {{ avisos_pagina.page }} de {{ avisos_pagina.pages }}</span>
+
+        {# Enlace a la página siguiente si existe #}
+        {% if avisos_pagina.has_next %}
+            <a href="{{ url_for('listado', page=avisos_pagina.next_num) }}">Siguiente &raquo;</a>
+        {% else %}
+             {# Estilo simple para indicar que está deshabilitado #}
+            <span style="color: #999; padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; margin: 0 5px;">Siguiente &raquo;</span>
+        {% endif %}
+    </div>
+
+{% endblock %}
+
+{# Bloque para incluir el script JS que manejará el clic en las filas #}
+{% block javascript %}
+    <script src="{{ url_for('static', filename='Js/listado.js') }}"></script>
+{% endblock %}

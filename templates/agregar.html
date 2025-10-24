@@ -1,0 +1,142 @@
+{# templates/agregar.html #}
+{% extends 'layout.html' %}
+
+
+{% block title %}Agregar Aviso de Adopción{% endblock %}
+
+{# Contenido específico del formulario #}
+{% block content %}
+    <h2>Agregar Nuevo Aviso de Adopción</h2>
+
+    {# Contenedor para mensajes de validación (JS lo llenará) #}
+    <div id="val-box" hidden style="border-left: 5px solid; padding: 10px; margin-bottom: 20px;">
+        <p id="val-msg"></p>
+        <ul id="val-list"></ul>
+    </div>
+
+    {# El formulario, con method="post" y enctype para subir archivos #}
+    {# Se le da un nombre 'Aviso' como en tarea-2-ref para que JS lo identifique #}
+    <form name="Aviso" method="post" enctype="multipart/form-data" action="{{ url_for('agregar') }}">
+
+        {# Sección 1: Dónde #}
+        <h3>¿Dónde se encuentra la mascota?</h3>
+        <div>
+            <label for="seleccion-region">Región:</label>
+            {# El select se llena con las regiones pasadas desde Flask #}
+            <select name="seleccion-region" id="seleccion-region" required>
+                <option value="">Seleccione una región</option>
+                {# Iteramos sobre las regiones como en el EJEMPLO #}
+                {% for region in regiones %}
+                <option value="{{ region.id }}">{{ region.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="seleccion-comuna">Comuna:</label>
+            {# Este select se llenará dinámicamente con JS #}
+            <select name="seleccion-comuna" id="seleccion-comuna" required>
+                <option value="">Seleccione una comuna</option>
+            </select>
+        </div>
+        <div>
+            <label for="sector">Sector (opcional):</label>
+            {# Input de texto simple con maxlength #}
+            <input type="text" name="sector" id="sector" maxlength="100">
+        </div>
+
+        {# Sección 2: Contacto #}
+        <h3>Datos de Contacto</h3>
+        <div>
+            <label for="nombre">Nombre:</label>
+            {# Input requerido con minlength y maxlength #}
+            <input type="text" name="nombre" id='nombre' minlength="3" maxlength="200" required>
+        </div>
+        <div>
+            <label for="email">Email:</label>
+            {# Input de tipo email requerido con maxlength #}
+            <input type="email" name="email" id='email' maxlength="100" required>
+        </div>
+        <div>
+            <label for="phone">Número de celular (opcional, formato +NNN.NNNNNNNN):</label>
+            {# Input de tipo text (no 'tel' porque el formato es específico) #}
+            <input type="text" name="phone" id='phone' placeholder="+569.12345678">
+        </div>
+        <div>
+            {# Selección múltiple para formas de contacto #}
+            <label for="contacto">Contactar por (opcional, máximo 5):</label>
+            <select name="contacto" id='contacto' multiple>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="telegram">Telegram</option>
+                <option value="X">X</option>
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">Tiktok</option>
+                <option value="otra">Otra</option>
+            </select>
+            {# Div donde JS insertará los inputs para los IDs/URLs de contacto #}
+            <div id="ids-contacto" style="margin-top: 10px;"></div>
+        </div>
+
+        {# Sección 3: Mascota #}
+        <h3>Información de la Mascota</h3>
+        <div>
+            <label for="tipo-mascota">Tipo:</label>
+            {# Select requerido para tipo #}
+            <select name="tipo-mascota" id="tipo-mascota" required>
+                <option value="">Seleccione tipo</option>
+                <option value="perro">Perro</option>
+                <option value="gato">Gato</option>
+            </select>
+        </div>
+        <div>
+            <label for="cantidad-mascotas">Cantidad:</label>
+            {# Input numérico requerido, mínimo 1 #}
+            <input type="number" name="cantidad-mascotas" id="cantidad-mascotas" min="1" step="1" required>
+        </div>
+        <div>
+            <label for="edad-mascotas">Edad:</label>
+            {# Input numérico requerido, mínimo 1 #}
+            <input type="number" name="edad-mascotas" id="edad-mascotas" min="1" step="1" required>
+        </div>
+        <div>
+            <label for="formato-edad">Unidad medida edad:</label>
+            {# Select requerido para unidad de edad #}
+            <select name="formato-edad" id="formato-edad" required>
+                <option value="">Seleccione unidad</option>
+                <option value="meses">Meses</option>
+                <option value="años">Años</option>
+            </select>
+        </div>
+        <div>
+            <label for="fecha-entrega">Fecha disponible para entrega:</label>
+            {# Input datetime-local requerido, JS establecerá valor y mínimo #}
+            <input type="datetime-local" name="fecha-entrega" id="fecha-entrega" required>
+        </div>
+        <div>
+            <label for="descripcion">Descripción (opcional):</label>
+            {# Textarea opcional #}
+            <textarea name="descripcion" id="descripcion" cols="50" rows="5"></textarea> {# Reducido a 5 filas por defecto #}
+        </div>
+
+        {# Sección 4: Fotos #}
+        <h3>Fotos (mínimo 1, máximo 5)</h3>
+        <div id="fotos-container">
+            {# Input inicial para la primera foto #}
+            <input type="file" id="foto" name="foto" accept="image/*" required> {# El primero es requerido por JS #}
+            {# Botón para agregar más inputs de foto #}
+            <button type="button" id="agregar-foto" style="width: auto; margin-top: 5px;">Agregar otra foto</button>
+        </div>
+        <br>
+
+        {# Botón de envío (tipo submit para envío estándar, JS interceptará el click) #}
+        <button type="submit" id="submit-btn">Agregar este aviso de adopción</button>
+    </form>
+{% endblock %}
+
+{# Bloque para incluir los scripts JS necesarios para este formulario #}
+{% block javascript %}
+    <script src="{{ url_for('static', filename='Js/seleccion-comuna.js') }}"></script>
+    <script src="{{ url_for('static', filename='Js/agregarfoto.js') }}"></script>
+    <script src="{{ url_for('static', filename='Js/seleccionar-contacto.js') }}"></script>
+    <script src="{{ url_for('static', filename='Js/fecha.js') }}"></script>
+    <script src="{{ url_for('static', filename='Js/validaciones-form.js') }}"></script>
+{% endblock %}

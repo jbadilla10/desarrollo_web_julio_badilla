@@ -1,0 +1,61 @@
+{# templates/index.html #}
+{% extends 'layout.html' %}
+
+{# Título específico para esta página #}
+{% block title %}Portada - Adopción de Mascotas{% endblock %}
+
+{# Contenido específico de la portada #}
+{% block content %}
+    <h2>Bienvenido al Sistema de Adopción</h2>
+    <p>Aquí puedes encontrar mascotas buscando un hogar o publicar un aviso si necesitas dar una en adopción.</p>
+
+    <h2>Últimos 5 avisos de adopción</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha publicación</th>
+                <th>Comuna</th>
+                <th>Sector</th>
+                <th>Cantidad</th>
+                <th>Tipo</th>
+                <th>Edad</th>
+                <th>Foto</th>
+            </tr>
+        </thead>
+        <tbody>
+            {# Iteramos sobre la variable 'avisos' que pasará la ruta Flask #}
+            {% if avisos %}
+                {% for aviso in avisos %}
+                <tr>
+                    {# Formateamos la fecha  #}
+                    <td>{{ aviso.fecha_ingreso.strftime('%Y-%m-%d %H:%M') }}</td>
+                    {# Accedemos al nombre de la comuna a través de la relación #}
+                    <td>{{ aviso.comuna.nombre }}</td>
+                    {# Mostramos sector o guión si no existe #}
+                    <td>{{ aviso.sector or '-' }}</td>
+                    <td>{{ aviso.cantidad }}</td>
+                    {# Usamos .title() para capitalizar 'gato' o 'perro' #}
+                    <td>{{ aviso.tipo.title() }}</td>
+                    {# Mostramos edad y unidad de medida (años/meses) #}
+                    <td>{{ aviso.edad }} {{ 'años' if aviso.unidad_medida == 'a' else 'meses' }}</td>
+                    <td>
+                        {# Mostramos la primera foto si existe #}
+                        {% if aviso.fotos %}
+                        {# Usamos url_for para generar la ruta a la imagen estática #}
+                        <img src="{{ url_for('static', filename=aviso.fotos[0].ruta_archivo) }}"
+                             alt="Foto de {{ aviso.tipo }}" width="100" height="100"> {# Tamaño ajustado para tabla #}
+                        {% else %}
+                        Sin foto
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="7">No hay avisos recientes para mostrar.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+{% endblock %}

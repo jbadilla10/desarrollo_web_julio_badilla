@@ -1,0 +1,51 @@
+{# templates/estadisticas.html #}
+{% extends 'layout.html' %}
+
+{% block title %}Estadísticas de Adopción{% endblock %}
+
+{% block content %}
+    <h2>Estadísticas Generales</h2>
+    <p>A continuación se presentan algunos gráficos sobre la actividad de adopción, generados con datos en tiempo real.</p>
+
+    {# Contenedor para el Gráfico 1: Líneas (Avisos por día) #}
+    <div class="grafico-container">
+      <h3>Cantidad de avisos por día</h3>
+      {# Div vacío donde se dibujará el gráfico de líneas #}
+      <div id="grafico-lineas-dias"></div>
+      <p>Este gráfico muestra la tendencia de avisos publicados diariamente.</p>
+    </div>
+
+    {# Contenedor para el Gráfico 2: Torta (Avisos por tipo) #}
+    <div class="grafico-container">
+      <h3>Distribución por tipo de mascota</h3>
+      {# Div vacío donde se dibujará el gráfico de torta #}
+      <div id="grafico-torta-tipos"></div>
+       <p>Este gráfico muestra la proporción de avisos para gatos y perros.</p>
+    </div>
+
+    {# Contenedor para el Gráfico 3: Barras (Avisos por mes Gato vs Perro) #}
+    <div class="grafico-container">
+      <h3>Avisos por mes: Gatos vs. Perros</h3>
+      {# Div vacío donde se dibujará el gráfico de barras #}
+      <div id="grafico-barras-meses"></div>
+      <p>Este gráfico compara la cantidad de avisos de gatos y perros publicados mensualmente.</p>
+    </div>
+
+    {# Enlace para volver a la portada #}
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="{{ url_for('portada') }}" class="btn-volver">Volver a la Portada</a>
+    </div>
+{% endblock %}
+
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{# Bloque JavaScript: Incluir Highcharts y nuestro script de estadísticas #}
+{% block javascript %}
+    {# Incluir Highcharts #}
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    {# Incluir nuestro script JS que creará los gráficos #}
+    <script src="{{ url_for('static', filename='Js/estadisticas.js') }}"></script>
+{% endblock %}

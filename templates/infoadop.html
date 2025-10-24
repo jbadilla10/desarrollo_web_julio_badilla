@@ -1,0 +1,120 @@
+{# templates/infoadop.html #}
+{% extends 'layout.html' %}
+
+{% block title %}Detalle Adopción: {{ aviso.tipo.title() }} en {{ aviso.comuna.nombre }}{% endblock %}
+
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+
+{% block content %}
+    <div class="detalle-container">
+        <h2>Detalles del Aviso de Adopción</h2>
+
+        {# --- Secciones de Detalles del Aviso --- #}
+        <section class="detalle-seccion">
+            <h3>Información de la Mascota</h3>
+            <p><strong>Tipo:</strong> {{ aviso.tipo.title() }}</p>
+            <p><strong>Cantidad:</strong> {{ aviso.cantidad }}</p>
+            <p><strong>Edad:</strong> {{ aviso.edad }} {{ 'años' if aviso.unidad_medida == 'a' else 'meses' }}</p>
+            <p><strong>Fecha de Ingreso:</strong> {{ aviso.fecha_ingreso.strftime('%Y-%m-%d %H:%M') }}</p>
+            <p><strong>Fecha Disponible Entrega:</strong> {{ aviso.fecha_entrega.strftime('%Y-%m-%d %H:%M') }}</p>
+            <p><strong>Descripción:</strong> {{ aviso.descripcion or 'No especificada' }}</p>
+        </section>
+        <hr>
+        <section class="detalle-seccion">
+            <h3>Ubicación</h3>
+            <p><strong>Región:</strong> {{ aviso.comuna.region.nombre }}</p>
+            <p><strong>Comuna:</strong> {{ aviso.comuna.nombre }}</p>
+            <p><strong>Sector:</strong> {{ aviso.sector or 'No especificado' }}</p>
+        </section>
+        <hr>
+        <section class="detalle-seccion">
+            <h3>Datos de Contacto</h3>
+            <p><strong>Nombre:</strong> {{ aviso.nombre }}</p>
+            <p><strong>Email:</strong> {{ aviso.email }}</p>
+            {% if aviso.celular %}
+            <p><strong>Celular:</strong> {{ aviso.celular }}</p>
+            {% endif %}
+            {% if aviso.contactos %}
+            <p><strong>Otros medios para contactar:</strong></p>
+            <ul>
+                {% for contacto in aviso.contactos %}
+                <li>{{ contacto.nombre.title() }}: {{ contacto.identificador }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </section>
+        <hr>
+        <section class="detalle-seccion">
+            <h3>Fotos</h3>
+            <div class="galeria-fotos">
+                {% if aviso.fotos %}
+                    {% for foto in aviso.fotos %}
+                    <img src="{{ url_for('static', filename=foto.ruta_archivo) }}"
+                         alt="Foto {{ loop.index }} de {{ aviso.tipo }}"
+                         width="320" height="240"
+                         onclick="mostrarImagenGrande(this.src)" width="320" height="240" onclick="mostrarImagenGrande(this.src)">
+                    {% endfor %}
+                {% else %}
+                    <p>No hay fotos disponibles para este aviso.</p>
+                {% endif %}
+            </div>
+        </section>
+
+        {# --- NUEVA SECCIÓN DE COMENTARIOS --- #}
+        <section id="comentarios-seccion">
+            <hr>
+            <h3>Comentarios</h3>
+
+            {# Div donde se cargarán los comentarios existentes vía JS #}
+            <div id="lista-comentarios">
+                <p>Cargando comentarios...</p>
+                {# Los comentarios se insertarán aquí dinámicamente #}
+            </div>
+
+            {# Formulario para agregar un nuevo comentario #}
+            <div id="agregar-comentario">
+                <h4>Agregar un nuevo comentario</h4>
+                {# Div para mostrar errores de validación de JS #}
+                <div id="error-comentario" style="display: none;"></div>
+                {# El ID es importante para que JS lo maneje asíncronamente #}
+                <form id="form-comentario" method="POST"> {# Quitamos action, JS lo manejará #}
+                    <div>
+                        <label for="nombre-comentario">Nombre:</label>
+                        <input type="text" id="nombre-comentario" name="nombre" required minlength="3" maxlength="80">
+                    </div>
+                    <div>
+                        <label for="texto-comentario">Comentario:</label>
+                        <textarea id="texto-comentario" name="texto" rows="4" cols="50" required minlength="5"></textarea> {# Tamaño Tarea 3 #}
+                    </div>
+                    {# Pasamos el aviso_id como un campo oculto o lo obtenemos de la URL en JS #}
+                    {# <input type="hidden" name="aviso_id" value="{{ aviso.id }}"> #}
+                    <button type="submit">Agregar comentario</button>
+                </form>
+            </div>
+        </section>
+        {# --- FIN NUEVA SECCIÓN DE COMENTARIOS --- #}
+
+
+        {# Botones de navegación (sin cambios) #}
+        <div class="botones-navegacion" style="margin-top: 30px;"> {# Añadido margen superior #}
+            <a href="{{ url_for('listado') }}" class="btn-volver">Volver al Listado</a>
+            <a href="{{ url_for('portada') }}" class="btn-volver">Volver a la Portada</a>
+        </div>
+    </div>
+
+    {# Modal para la imagen grande (sin cambios) #}
+    <div id="modal-imagen" class="modal" onclick="cerrarImagenGrande(event)">
+        <span class="cerrar-modal" onclick="cerrarImagenGrande(event)">&times;</span>
+        <img class="modal-contenido" id="img-modal-grande" src="" alt="Imagen Ampliada" width="800" height="600">
+    </div>
+
+{% endblock %}
+
+{% block javascript %}
+    <script src="{{ url_for('static', filename='Js/imagen-grande.js') }}"></script>
+    {# --- NUEVO SCRIPT AÑADIDO --- #}
+    {# Script para manejar la carga y envío de comentarios #}
+    <script src="{{ url_for('static', filename='Js/comentarios.js') }}"></script>
+{% endblock %}

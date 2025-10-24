@@ -1,0 +1,40 @@
+{# templates/layout.html #}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    {# Título dinámico para cada página #}
+    <title>{% block title %}Adopción de Mascotas{% endblock %}</title>
+    {# Enlace al CSS general, similar al EJEMPLO #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    {% block css %}{% endblock %}
+</head>
+<body>
+    <header>
+        {# Título principal consistente #}
+        <h1>Sistema de Adopción de Mascotas</h1>
+    </header>
+
+    {# Menú de navegación #}
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('portada') }}">Portada</a></li>
+            <li><a href="{{ url_for('agregar') }}">Agregar aviso de adopción</a></li>
+            <li><a href="{{ url_for('listado') }}">Ver listado de adopciones</a></li>
+            <li><a href="{{ url_for('estadisticas') }}">Ver estadísticas</a></li>
+        </ul>
+    </nav>
+
+    {# Contenedor principal para el contenido específico de la página #}
+    <main class="main-container">
+        {# Bloque donde cada página insertará su contenido #}
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {# Bloque para JavaScript específico de cada página (si es necesario) #}
+    {% block javascript %}
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,367 @@
+/* static/css/style.css */
+
+
+:root {
+  --black-color: #000022; 
+  --background-color: #E8E6F0; 
+  --primary-color: #007bff; 
+  --secondary-color: #0056b3; 
+  --light-gray: #f9f9f9;
+  --medium-gray: #ccc;
+  --white-color: #ffffff;
+  --danger-bg: #ffdddd;
+  --danger-border: #f44336;
+  --success-bg: #ddffdd;
+  --success-border: #4CAF50;
+  --font-main: Arial, sans-serif; 
+}
+
+/* Reset básico y estilos generales del body */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--black-color);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    padding: 20px; /* Añade algo de espacio alrededor */
+}
+
+
+header {
+    background-color: var(--primary-color); /* Azul */
+    color: var(--white-color);
+    padding: 15px;
+    text-align: center;
+    margin-bottom: 20px;
+    border: .2em solid var(--black-color);
+    border-radius: .25em;
+    box-shadow: .2em .2em 0px 0px var(--black-color); /* Sombra estilo EJEMPLO */
+}
+
+header h1 {
+    margin-bottom: 5px; /* Reducido un poco */
+}
+
+
+nav {
+    background: var(--white-color);
+    border: .2em solid var(--black-color);
+    border-radius: .25em;
+    margin: 1em 0 2em 0; 
+    box-shadow: .2em .2em 0px 0px var(--black-color);
+    padding: 1em 0; /* Espaciado interno */
+}
+
+nav ul {
+    list-style: none;
+    display: flex; /* Elementos en fila */
+    justify-content: center; /* Centrar los elementos */
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    gap: 15px; /* Espacio entre botones */
+}
+
+nav a {
+    display: block;
+    padding: 10px 20px; 
+    background-color: var(--secondary-color); 
+    color: var(--white-color);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px; 
+    border: .15em solid var(--black-color); 
+    box-shadow: .1em .1em 0px 0px var(--black-color); 
+    transition: background 0.3s ease, transform 0.1s ease;
+}
+
+nav a:hover {
+    background-color: var(--primary-color); /* Azul más claro al pasar el mouse */
+    transform: translateY(-2px); /* Efecto ligero al pasar el mouse */
+    box-shadow: .15em .15em 0px 0px var(--black-color);
+}
+
+
+/* Contenedor Principal (main) */
+main.main-container { /* Usamos la clase del layout.html */
+    max-width: 900px;
+    margin: 0 auto; /* Centrado */
+    background: var(--white-color);
+    padding: 20px;
+    border-radius: 5px;
+    border: .2em solid var(--black-color); /* Borde estilo EJEMPLO */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Sombra suave */
+}
+
+/* Estilos generales para Tablas */
+table {
+    width: 100%; /* Ajustado a 100% */
+    border-collapse: collapse;
+    margin-top: 15px;
+    border: 1px solid var(--medium-gray); /* Borde general tabla */
+}
+
+table th, table td {
+    border: 1px solid var(--medium-gray);
+    padding: 10px;
+    text-align: left; /* Alineación izquierda por defecto */
+}
+
+table th {
+    background-color: #f4f4f4; 
+    text-align: center; 
+}
+
+/* Estilos para que las filas de la tabla sean clickeables (cursor) */
+.clickable-rows tbody tr {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.clickable-rows tbody tr:hover {
+    background-color: #f0f8ff; /* Azul muy pálido al pasar el mouse */
+}
+
+/* Imágenes pequeñas dentro de las tablas */
+table img {
+    max-width: 100px; /* Tamaño máximo */
+    height: auto;
+    border-radius: 4px;
+    display: block; /* Para centrar si es necesario */
+    margin: 0 auto;
+}
+
+
+/* Estilos generales para Formularios */
+form label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="tel"], 
+form input[type="number"],
+form input[type="datetime-local"],
+form input[type="file"],
+form select,
+form textarea,
+form button {
+    width: 100%;
+    padding: 10px; /* Un poco más de padding */
+    margin-bottom: 15px;
+    border: 1px solid var(--medium-gray);
+    border-radius: 4px; /* Bordes redondeados */
+    font-size: 14px;
+}
+
+form textarea {
+    resize: vertical; 
+    min-height: 80px; 
+}
+
+form button {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: var(--secondary-color);
+}
+
+
+
+#val-box {
+    border-left: 6px solid; 
+    margin-bottom: 20px;
+    padding: 15px; 
+    border-radius: 4px;
+}
+
+#val-box h2, #val-box p#val-msg { /* Aplicar estilo también al párrafo */
+    margin: 0 0 10px 0;
+    font-size: 16px; /* Ligeramente más grande */
+    font-weight: bold;
+}
+
+#val-box ul#val-list {
+    padding-left: 20px;
+    margin: 0;
+    list-style-type: disc;
+    color: var(--black-color);
+}
+
+
+.pagination {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.pagination a {
+    display: inline-block;
+    margin: 0 5px;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: var(--black-color);
+    border: 1px solid var(--medium-gray);
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.pagination a:hover {
+    background-color: #eee; 
+}
+
+.pagination a.active {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border-color: var(--secondary-color);
+    font-weight: bold;
+}
+
+#comentarios-seccion {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+#lista-comentarios .comentario {
+    border-bottom: 1px dashed #eee;
+    padding: 10px 0;
+    margin-bottom: 10px;
+}
+#lista-comentarios .comentario-meta {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 5px;
+}
+#lista-comentarios .comentario-texto {
+    margin-left: 10px;
+}
+#form-comentario label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+#form-comentario input[type="text"],
+#form-comentario textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+#form-comentario textarea {
+    resize: vertical;
+}
+#form-comentario button {
+        
+    padding: 10px 15px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#form-comentario button:hover {
+    background-color: var(--secondary-color);
+    }
+   
+    #error-comentario {
+    color: red;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.grafico-container {
+    margin-bottom: 30px;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    background-color: #fdfdfd;
+    text-align: center; /* Centra el contenido */
+}
+.grafico-container h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+/* Estilo para los divs contenedores de gráficos */
+.grafico-container div[id^='grafico-'] {
+    min-height: 300px; /* Altura mínima para que el gráfico sea visible */
+    margin-bottom: 10px;
+    border: 1px solid #ddd; /* Borde opcional para visualizar el contenedor */
+}
+.grafico-container p {
+    font-size: 0.9em;
+    color: #555;
+}
+.btn-volver { /* Estilo similar a los botones de navegación */
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+.btn-volver:hover {
+    background-color: var(--secondary-color);
+}
+
+.modal {
+  display: none; /* Oculto por defecto */
+  position: fixed; /* Se queda fijo en la pantalla */
+  z-index: 1000; /* Asegura que esté por encima de otros elementos */
+  left: 0;
+  top: 0;
+  width: 100%; /* Ancho completo */
+  height: 100%; /* Alto completo */
+  overflow: auto; /* Permite scroll si el contenido es muy grande */
+  background-color: rgba(0, 0, 0, 0.7); /* Negro con 70% de opacidad */
+  /* Usamos flex para centrar fácilmente el contenido */
+  justify-content: center;
+  align-items: center;
+}
+
+/* El contenedor de la imagen grande */
+.modal-contenido {
+  display: block; /* Para que width/height funcionen */
+  margin: auto; /* Centrado horizontal (aunque flex ya ayuda) */
+  max-width: 90%; /* Evita que sea más ancho que la pantalla */
+  max-height: 90vh; /* Evita que sea más alto que la pantalla */
+  /* Tamaño específico requerido */
+  width: 800px;
+  height: 600px;
+  object-fit: contain; /* Asegura que la imagen quepa sin deformarse */
+  border: 3px solid white; /* Borde opcional */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra suave */
+}
+
+/* El botón para cerrar (la 'X') */
+.cerrar-modal {
+  position: absolute;
+  top: 15px;
+  right: 35px;
+  color: #f1f1f1; /* Color blanco/gris claro */
+  font-size: 40px;
+  font-weight: bold;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.cerrar-modal:hover,
+.cerrar-modal:focus {
+  color: #bbb; /* Color más oscuro al pasar el mouse */
+  text-decoration: none;
+}
