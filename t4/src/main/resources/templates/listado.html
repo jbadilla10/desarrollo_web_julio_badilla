@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Avisos - Tarea 4</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .btn-evaluar {
+            background-color: #007bff; color: white; border: none;
+            padding: 5px 10px; cursor: pointer; border-radius: 4px;
+        }
+        .btn-evaluar:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <h1>Listado de Avisos de Adopción</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha publicación</th>
+                <th>Sector</th>
+                <th>Cantidad Tipo Edad</th>
+                <th>Comuna</th>
+                <th>Nota</th> <th>Acción</th> </tr>
+        </thead>
+        <tbody>
+            <tr th:each="aviso : ${avisos}">
+                <td th:text="${aviso.id}"></td>
+                <td th:text="${aviso.fecha}"></td>
+                <td th:text="${aviso.sector}"></td>
+                <td th:text="${aviso.infoMascota}"></td> <td th:text="${aviso.comuna}"></td>
+                
+                <td th:id="'promedio-aviso-' + ${aviso.id}" 
+                    th:text="${aviso.promedio}"></td>
+                
+                <td>
+                    <button class="btn-evaluar" 
+                            th:onclick="'evaluarAviso(' + ${aviso.id} + ')'">
+                        Evaluar
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script th:src="@{/js/evaluar.js}"></script>
+
+</body>
+</html>
